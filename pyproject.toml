@@ -1,39 +1,16 @@
-name: Build Android APK
+[project]
+name = "pdu-mg4"
+version = "1.0.0"
+description = "ПДУ-МГ4 УДАР"
+requires-python = ">=3.10"
+dependencies = [
+    "flet",
+]
 
-on:
-  push:
-  workflow_dispatch:
+[tool.flet]
+org = "ru.stroypribor"
+product = "ПДУ-МГ4"
+company = "СКБ Стройприбор"
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Скачать код проекта
-        uses: actions/checkout@v4
-
-      - name: Установить Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Установить Java JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: "temurin"
-          java-version: "17"
-
-      - name: Установить Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: "stable"
-
-      - name: Установить Flet и собрать APK
-        run: |
-          pip install flet
-          flet build apk --yes
-
-      - name: Сохранить готовый APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-app-apk
-          path: build/apk/*.apk
+[tool.flet.app]
+path = "src"
